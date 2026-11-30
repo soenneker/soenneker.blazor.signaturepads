@@ -155,8 +155,14 @@ function resizeSignatureCanvas(canvas, signaturePad = null, preserveDrawing = tr
             ? signaturePad.toData()
             : null;
 
-        canvas.width = scaledWidth;
-        canvas.height = scaledHeight;
+        // Changing either dimension resets the bitmap. Shrink before growing
+        // to avoid a temporary bitmap as large as both longest dimensions.
+        if (scaledHeight < canvas.height)
+            canvas.height = scaledHeight;
+        if (scaledWidth !== canvas.width)
+            canvas.width = scaledWidth;
+        if (scaledHeight > canvas.height)
+            canvas.height = scaledHeight;
 
         const context = canvas.getContext("2d");
         context.scale(ratio, ratio);
