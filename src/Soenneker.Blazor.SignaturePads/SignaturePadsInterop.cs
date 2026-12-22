@@ -20,8 +20,6 @@ namespace Soenneker.Blazor.SignaturePads;
 public sealed class SignaturePadsInterop : ISignaturePadsInterop
 {
     private static readonly object _nullJson = JsonElement.Parse("null"u8);
-    private static readonly object _true = true;
-    private static readonly object _false = false;
 
     private const string _modulePath = "./_content/Soenneker.Blazor.SignaturePads/js/signaturepadsinterop.min.js";
     private const string _cdnScriptPath = "https://cdn.jsdelivr.net/npm/signature_pad@5.1.4/dist/signature_pad.umd.min.js";
@@ -97,7 +95,7 @@ public sealed class SignaturePadsInterop : ISignaturePadsInterop
         {
             await EnsureInitialized(linked);
             IJSObjectReference module = await _moduleImportUtil.GetContentModuleReference(_modulePath, linked);
-            await module.InvokeVoidWithContextAsync(_jsCreateResizeObserver, linked, elementId, preserveDrawingOnResize ? _true : _false);
+            await module.InvokeVoidWithContextAsync(_jsCreateResizeObserver, linked, elementId, preserveDrawingOnResize);
         }
     }
 
@@ -194,7 +192,7 @@ public sealed class SignaturePadsInterop : ISignaturePadsInterop
         {
             await EnsureInitialized(linked);
             IJSObjectReference module = await _moduleImportUtil.GetContentModuleReference(_modulePath, linked);
-            await module.InvokeVoidWithContextAsync(_jsFromData, linked, elementId, JsonSerializer.SerializeToElement(data, InteropJsonContext.Default.IReadOnlyListSignaturePadPointGroup), clear ? _true : _false);
+            await module.InvokeVoidWithContextAsync(_jsFromData, linked, elementId, JsonSerializer.SerializeToElement(data, InteropJsonContext.Default.IReadOnlyListSignaturePadPointGroup), clear);
         }
     }
 
